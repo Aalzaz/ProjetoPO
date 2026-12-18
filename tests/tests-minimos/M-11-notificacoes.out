@@ -1,0 +1,186 @@
+Menu Principal
+1 - Abrir ficheiro
+2 - Guardar ficheiro
+3 - Ver data
+4 - Avançar data
+5 - Menu de gestão de empresas
+6 - Menu de gestão de produtos
+7 - Menu de gestão de clientes
+8 - Menu de gestão de compras
+0 - Sair
+Escolha uma opção: Menu de Gestão de Compras
+1 - Efectuar compra
+2 - Mostrar compra
+3 - Mostrar todas as compras
+0 - Sair
+Escolha uma opção: Introduza o endereço de correio do cliente: Introduza o número da empresa: Menu de Cabaz
+1 - Alterar produto no cabaz
+2 - Mostrar cabaz
+3 - Definir estratégia de divisão em encomendas
+4 - Definir modalidade de transporte
+5 - Adicionar serviço adicional
+0 - Sair
+Escolha uma opção: Introduza o número do produto a alterar: Introduza a quantidade a alterar: O cabaz tem agora 1 x produto 1.
+Menu de Cabaz
+1 - Alterar produto no cabaz
+2 - Mostrar cabaz
+3 - Definir estratégia de divisão em encomendas
+4 - Definir modalidade de transporte
+5 - Adicionar serviço adicional
+0 - Sair
+Escolha uma opção: Introduza o número do produto a alterar: Introduza a quantidade a alterar: O cabaz tem agora 1 x produto 2.
+Menu de Cabaz
+1 - Alterar produto no cabaz
+2 - Mostrar cabaz
+3 - Definir estratégia de divisão em encomendas
+4 - Definir modalidade de transporte
+5 - Adicionar serviço adicional
+0 - Sair
+Escolha uma opção: Introduza a estratégia de divisão em encomendas: Menu de Cabaz
+1 - Alterar produto no cabaz
+2 - Mostrar cabaz
+3 - Definir estratégia de divisão em encomendas
+4 - Definir modalidade de transporte
+5 - Adicionar serviço adicional
+0 - Sair
+Escolha uma opção: Introduza a modalidade de transporte: Menu de Cabaz
+1 - Alterar produto no cabaz
+2 - Mostrar cabaz
+3 - Definir estratégia de divisão em encomendas
+4 - Definir modalidade de transporte
+5 - Adicionar serviço adicional
+6 - Finalizar compra
+0 - Sair
+Escolha uma opção: 1 - luke@jedi.org - 1 - 1 - 20.00 - 16.00 - 36.00
+1 - NORMAL - 5 - 8.00
+  1 - Farinha - 1 - 10.00 - 10.00
+1 - NORMAL - 8 - 8.00
+  2 - Camisa - 1 - 10.00 - 10.00
+Menu de Gestão de Compras
+1 - Efectuar compra
+2 - Mostrar compra
+3 - Mostrar todas as compras
+0 - Sair
+Escolha uma opção: Menu Principal
+1 - Abrir ficheiro
+2 - Guardar ficheiro
+3 - Ver data
+4 - Avançar data
+5 - Menu de gestão de empresas
+6 - Menu de gestão de produtos
+7 - Menu de gestão de clientes
+8 - Menu de gestão de compras
+0 - Sair
+Escolha uma opção: Introduza número de dias a avançar: Menu Principal
+1 - Abrir ficheiro
+2 - Guardar ficheiro
+3 - Ver data
+4 - Avançar data
+5 - Menu de gestão de empresas
+6 - Menu de gestão de produtos
+7 - Menu de gestão de clientes
+8 - Menu de gestão de compras
+0 - Sair
+Escolha uma opção: Introduza número de dias a avançar: Menu Principal
+1 - Abrir ficheiro
+2 - Guardar ficheiro
+3 - Ver data
+4 - Avançar data
+5 - Menu de gestão de empresas
+6 - Menu de gestão de produtos
+7 - Menu de gestão de clientes
+8 - Menu de gestão de compras
+0 - Sair
+Escolha uma opção: Data actual: 4
+Menu Principal
+1 - Abrir ficheiro
+2 - Guardar ficheiro
+3 - Ver data
+4 - Avançar data
+5 - Menu de gestão de empresas
+6 - Menu de gestão de produtos
+7 - Menu de gestão de clientes
+8 - Menu de gestão de compras
+0 - Sair
+Escolha uma opção: Menu de Gestão de Clientes
+1 - Registar cliente
+2 - Mostrar cliente
+3 - Mostrar todos os clientes
+4 - Mostrar notificações de cliente
+0 - Sair
+Escolha uma opção: Introduza o endereço de correio do cliente: ENTREGA_AMANHA: 1 - NORMAL - 5 - 8.00 - 1
+Menu de Gestão de Clientes
+1 - Registar cliente
+2 - Mostrar cliente
+3 - Mostrar todos os clientes
+4 - Mostrar notificações de cliente
+0 - Sair
+Escolha uma opção: Introduza o endereço de correio do cliente: Menu de Gestão de Clientes
+1 - Registar cliente
+2 - Mostrar cliente
+3 - Mostrar todos os clientes
+4 - Mostrar notificações de cliente
+0 - Sair
+Escolha uma opção: Menu Principal
+1 - Abrir ficheiro
+2 - Guardar ficheiro
+3 - Ver data
+4 - Avançar data
+5 - Menu de gestão de empresas
+6 - Menu de gestão de produtos
+7 - Menu de gestão de clientes
+8 - Menu de gestão de compras
+0 - Sair
+Escolha uma opção: Introduza número de dias a avançar: Menu Principal
+1 - Abrir ficheiro
+2 - Guardar ficheiro
+3 - Ver data
+4 - Avançar data
+5 - Menu de gestão de empresas
+6 - Menu de gestão de produtos
+7 - Menu de gestão de clientes
+8 - Menu de gestão de compras
+0 - Sair
+Escolha uma opção: Data actual: 14
+Menu Principal
+1 - Abrir ficheiro
+2 - Guardar ficheiro
+3 - Ver data
+4 - Avançar data
+5 - Menu de gestão de empresas
+6 - Menu de gestão de produtos
+7 - Menu de gestão de clientes
+8 - Menu de gestão de compras
+0 - Sair
+Escolha uma opção: Menu de Gestão de Clientes
+1 - Registar cliente
+2 - Mostrar cliente
+3 - Mostrar todos os clientes
+4 - Mostrar notificações de cliente
+0 - Sair
+Escolha uma opção: Introduza o endereço de correio do cliente: ENTREGUE: 1 - NORMAL - 5 - 8.00 - 1
+ENTREGA_AMANHA: 1 - NORMAL - 8 - 8.00 - 2
+ENTREGUE: 1 - NORMAL - 8 - 8.00 - 2
+Menu de Gestão de Clientes
+1 - Registar cliente
+2 - Mostrar cliente
+3 - Mostrar todos os clientes
+4 - Mostrar notificações de cliente
+0 - Sair
+Escolha uma opção: Introduza o endereço de correio do cliente: Menu de Gestão de Clientes
+1 - Registar cliente
+2 - Mostrar cliente
+3 - Mostrar todos os clientes
+4 - Mostrar notificações de cliente
+0 - Sair
+Escolha uma opção: Menu Principal
+1 - Abrir ficheiro
+2 - Guardar ficheiro
+3 - Ver data
+4 - Avançar data
+5 - Menu de gestão de empresas
+6 - Menu de gestão de produtos
+7 - Menu de gestão de clientes
+8 - Menu de gestão de compras
+0 - Sair
+Escolha uma opção: 

@@ -7,11 +7,15 @@ import java.io.IOException;
 import erp.core.exception.*;
 
 class Parser {
-	ErpManager _erpMan;
-	
+	private final ErpManager _erpMan;
+
+	//Constructor----------------------------------------------------------------------------------
+
 	Parser(ErpManager erpMan){
 		_erpMan = erpMan;
 	}
+
+	//---------------------------------------------------------------------------------------------
 
 	void parserFile(String fileName) throws IOException, UnrecognizedEntryException {
 		try (BufferedReader in = new BufferedReader(new FileReader(fileName))) {

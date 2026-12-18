@@ -4,83 +4,113 @@ import java.io.Serializable;
 import java.util.List;
 import java.util.Locale;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Map;
 import java.util.TreeMap;
 
+import erp.core.exception.InvalidBasketInPurchaseException;
 import erp.core.exception.ProductNotSuppliedException;
 import erp.core.exception.SupplyLimitException;
 import erp.core.exception.UnknownProductInBasketException;
 
-/**
- * A client's shopping basket at one company: what it intends to buy, and how it
- * wants the purchase shipped.
- *
- * <p>The basket menu is opened <em>over</em> a basket, so this class is the
- * receiver of every command in {@code erp.app.basket}. Its name and package are
- * fixed by that code; its content is yours to define.</p>
- */
 public class Basket implements Serializable {
 	@java.io.Serial
 	private static final long serialVersionUID = 202608261200L;
-	private Company                   _company;
-	private Map<Integer, BasketItem>  _items    = new TreeMap<>();
-	private List<AdditionalService>   _services = new ArrayList<>();
-	private TransportModality         _transport;
-	private Client                    _client;
-
+	private Company                   	_company;
+	private Map<Integer, BasketItem> 	_items    = new TreeMap<>();
+	private List<ServiceDecorator>	_services = new ArrayList<>();
+	private TransportModality			_modality;
+	private SplitStrategy				_splitStrategy = new SingleOrderSplit();
+	private Client                    	_client;
 
 	//Constructor----------------------------------------------------------------------------------
-	
+
 	public Basket(Client client, Company cmp){
 	_company = cmp;
 	_client  = client;
 	}
 
 	//Getters--------------------------------------------------------------------------------------
+
 	public Company company(){ return _company; }
-	
-	public TransportModality transportModality(){return _transport; }
+
+	public Client client(){ return _client; }
+
+	public boolean hasModality(){ return _modality != null; }
+
+	Collection<BasketItem> items(){ return _items.values(); }
 
 	//---------------------------------------------------------------------------------------------
-	
-	void addService(AdditionalService addServ){
-	//TODO
+
+	void addService(ServiceDecorator service) { _services.add(service); }
+
+	void setModality(TransportModality modality) { _modality = modality; }
+
+	SplitStrategy splitStrategy() { return _splitStrategy; }
+
+	void setSplitStrategy(SplitStrategy strategy) { _splitStrategy = strategy; }
+
+	Shipping newShipping() {
+		Shipping shipping = _modality;
+		if (shipping == null)
+			shipping = new TransportModality("SEM TRANSPORTE", 0, 0);
+		for (int i = _services.size() - 1; i >= 0; i--)
+			shipping = _services.get(i).wrap(shipping);
+		return shipping;
 	}
 
-	void setTransportModality(TransportModality tm){
-	//TODO
-	}
-
-	Purchase checkout(int CurrDate, int purchaseSeld){
-	//TODO
-		Purchase p = new Purchase();
+	Purchase checkout(int currDate, int purchaseId) throws SupplyLimitException, InvalidBasketInPurchaseException{
+		Purchase p = new Purchase(purchaseId, this, currDate);
+		for (BasketItem item : _items.values()) {
+			SuppliedProduct supply = item.product().suplyInCompany(_company);
+			supply.update(supply.factor(), supply.units() - item.quantity());
+		}
+		_client.debit(p.totalCost());
+		_company.addPurchase(p);
+		_items.clear();
+		_services.clear();
+		_modality = null;
+		_splitStrategy = new SingleOrderSplit();
 		return p;
 	}
 
-	void update(Product prd, int delta) throws ProductNotSuppliedException, SupplyLimitException, UnknownProductInBasketException{
-		if(delta > _company.supply(prd).units())
+	int update(Product prd, int delta) throws ProductNotSuppliedException, SupplyLimitException,
+										UnknownProductInBasketException {
+	BasketItem item = _items.get(prd.id());
+	if (item == null) {
+		int units = _company.supply(prd).units();    
+		if (delta <= 0)
+			throw new UnknownProductInBasketException(prd.id());
+		if (delta > units)
 			throw new SupplyLimitException(_company.id(), prd.id());
-		if(!_items.containsKey(prd.id())){
-			if(delta < 0)
-				throw new UnknownProductInBasketException(prd.id());
-			else
-				_items.put(prd.id(), new BasketItem(delta, prd));
-		}else
-			if(-delta >= _items.get(prd.id()).quantity())
-				_items.remove(prd.id());
-			else			
-				_items.get(prd.id()).update(delta);
+		_items.put(prd.id(), new BasketItem(delta, prd));
+		return delta;
 	}
+	int total = item.quantity() + delta;
+	if (total <= 0) {                                 
+		_items.remove(prd.id());
+		return 0;
+	}
+	if (total > _company.supply(prd).units())
+		throw new SupplyLimitException(_company.id(), prd.id());
+	item.update(delta);
+	return total;
+}
 
 	public boolean canCheckout(){
-	//TODO
-	return true;
+		return !_items.isEmpty() && hasModality();
 	}
 	
 	@Override
 	public String toString(){
-	//TODO
-	return String.format(Locale.US,"%s - %d - %s - %s %.2f", _client.email(), _company.id(), _transport, );
+		double total = 0;
+		String lines = "";
+		for (BasketItem item : _items.values()) {
+			total += item.totalPrice(_company);
+			lines += "\n" + item.line(_company);
+		}
+		return String.format(Locale.US, "%s - %d - %s - %s - %.2f", _client.email(), _company.id(),
+				_splitStrategy.name(), newShipping().description(), total) + lines;
 	}
 
 	

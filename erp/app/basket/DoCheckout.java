@@ -1,25 +1,36 @@
 package erp.app.basket;
 
+import erp.app.exception.NotEnoughInventoryException;
 import erp.core.ErpManager;
 import erp.core.Basket;
+import erp.core.exception.InvalidBasketInPurchaseException;
+import erp.core.exception.SupplyLimitException;
 import pt.tecnico.uilib.menus.CommandException;
-//FIXME maybe import classes
 
-/**
- * Turns the basket into a purchase, shows it, and closes the menu.
- *
- * <p>Only offered once the basket has lines and a modality. If some product ran
- * out since it was added, the checkout fails without any effect and the menu
- * stays open, so the basket can be fixed and checked out again.</p>
- */
 class DoCheckout extends BasketCommand {
 
-  DoCheckout(ErpManager manager, Basket basket) {
-    super(true, Label.CHECKOUT, manager, basket, x -> true /* FIXME correct validity condition */);
-  }
+	DoCheckout(ErpManager manager, Basket basket) {
+		super(Label.CHECKOUT, manager, basket);
+	}
 
-  @Override
-  protected final void execute() throws CommandException {
-    //FIXME implement command
-  }
+	@Override
+	public boolean isLast() {
+		return true;
+	}
+
+	@Override
+	public boolean isValid() {
+		return _receiver.canCheckout();
+	}
+
+	@Override
+	protected final void execute() throws CommandException {
+		try {
+			_display.popup(_manager.checkout(_receiver).details());
+		} catch (SupplyLimitException e) {
+			throw new NotEnoughInventoryException(e.productId());
+		} catch (InvalidBasketInPurchaseException e) {
+			_display.popup(e.getMessage());
+		}
+	}
 }

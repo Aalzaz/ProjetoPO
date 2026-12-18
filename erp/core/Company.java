@@ -16,16 +16,17 @@ public class Company implements java.io.Serializable, Comparable<Company> {
 	private int                             _id;
 	private String                          _name;
 	private Map<Integer, SuppliedProduct>   _productSupplies;
+	private final List<Purchase>            _purchases = new ArrayList<>();
 
 	//Constructor----------------------------------------------------------------------------------
-	
+
 	public Company(int id, String name) throws InvalidCompanyException{
 		nameVerifier(name);
 		_id              = id;
 		_name            = name;
 		_productSupplies = new TreeMap<>();
 	}
-	
+
 	//Getters--------------------------------------------------------------------------------------
 
 	public int id(){ return  _id; }
@@ -34,7 +35,7 @@ public class Company implements java.io.Serializable, Comparable<Company> {
 	
 	public SuppliedProduct supply(Product prd) throws ProductNotSuppliedException {
 		SuppliedProduct sp = _productSupplies.get(prd.id());
-		if (sp == null || sp.units() == 0)
+		if (sp == null)
 			throw new ProductNotSuppliedException(_id, prd.id());
 		return sp;
 	}
@@ -50,18 +51,25 @@ public class Company implements java.io.Serializable, Comparable<Company> {
 
 	//---------------------------------------------------------------------------------------------
 
-
 	private void nameVerifier(String name) throws InvalidCompanyException{
 		if(name == null || name.length() == 0)
 			throw new InvalidCompanyException();
 	}
 
+	void addPurchase(Purchase purchase){ _purchases.add(purchase); }
+
+	Collection<Client> clients(){
+		Map<String, Client> clients = new TreeMap<>();
+		for (Purchase purchase : _purchases)
+			clients.put(purchase.client().email(), purchase.client());
+		return clients.values();
+	}
+
 	void changeInventory(Product prd, int delta, double factor) throws InvalidStockOperationException{
 		verifyFactor(factor);
 		SuppliedProduct sp = _productSupplies.get(prd.id()); 
-		//Not in
 		if(sp == null){
-			verifyDelta(delta - 1);// "-1" Makes 0 be excluded 
+			verifyDelta(delta - 1);
 			_productSupplies.put(prd.id(), new SuppliedProduct(prd, this, factor, delta));
 			return;
 		}
@@ -82,7 +90,6 @@ public class Company implements java.io.Serializable, Comparable<Company> {
 
 	@Override 
 	public int compareTo(Company cmp){
-		//The smallest
 		return _id - cmp.id();
 	}
 

@@ -4,7 +4,6 @@ import erp.core.ErpManager;
 import pt.tecnico.uilib.forms.Form;
 import pt.tecnico.uilib.menus.Command;
 import pt.tecnico.uilib.menus.CommandException;
-//FIXME maybe import classes
 
 /**
  * Searches the product registry by one of the criteria the core offers.

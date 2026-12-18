@@ -1,0 +1,276 @@
+Menu Principal
+1 - Abrir ficheiro
+2 - Guardar ficheiro
+3 - Ver data
+4 - Avançar data
+5 - Menu de gestão de empresas
+6 - Menu de gestão de produtos
+7 - Menu de gestão de clientes
+8 - Menu de gestão de compras
+0 - Sair
+Escolha uma opção: Menu de Gestão de Compras
+1 - Efectuar compra
+2 - Mostrar compra
+3 - Mostrar todas as compras
+0 - Sair
+Escolha uma opção: Introduza o endereço de correio do cliente: Introduza o número da empresa: Menu de Cabaz
+1 - Alterar produto no cabaz
+2 - Mostrar cabaz
+3 - Definir estratégia de divisão em encomendas
+4 - Definir modalidade de transporte
+5 - Adicionar serviço adicional
+0 - Sair
+Escolha uma opção: Introduza o número do produto a alterar: Introduza a quantidade a alterar: O cabaz tem agora 1 x produto 1.
+Menu de Cabaz
+1 - Alterar produto no cabaz
+2 - Mostrar cabaz
+3 - Definir estratégia de divisão em encomendas
+4 - Definir modalidade de transporte
+5 - Adicionar serviço adicional
+0 - Sair
+Escolha uma opção: Introduza a modalidade de transporte: Menu de Cabaz
+1 - Alterar produto no cabaz
+2 - Mostrar cabaz
+3 - Definir estratégia de divisão em encomendas
+4 - Definir modalidade de transporte
+5 - Adicionar serviço adicional
+6 - Finalizar compra
+0 - Sair
+Escolha uma opção: 1 - luke@jedi.org - 1 - 1 - 10.00 - 8.00 - 18.00
+1 - NORMAL - 6 - 8.00
+  1 - Farinha - 1 - 10.00 - 10.00
+Menu de Gestão de Compras
+1 - Efectuar compra
+2 - Mostrar compra
+3 - Mostrar todas as compras
+0 - Sair
+Escolha uma opção: Menu Principal
+1 - Abrir ficheiro
+2 - Guardar ficheiro
+3 - Ver data
+4 - Avançar data
+5 - Menu de gestão de empresas
+6 - Menu de gestão de produtos
+7 - Menu de gestão de clientes
+8 - Menu de gestão de compras
+0 - Sair
+Escolha uma opção: Introduza número de dias a avançar: Menu Principal
+1 - Abrir ficheiro
+2 - Guardar ficheiro
+3 - Ver data
+4 - Avançar data
+5 - Menu de gestão de empresas
+6 - Menu de gestão de produtos
+7 - Menu de gestão de clientes
+8 - Menu de gestão de compras
+0 - Sair
+Escolha uma opção: Menu de Gestão de Compras
+1 - Efectuar compra
+2 - Mostrar compra
+3 - Mostrar todas as compras
+0 - Sair
+Escolha uma opção: Introduza o endereço de correio do cliente: Introduza o número da empresa: Menu de Cabaz
+1 - Alterar produto no cabaz
+2 - Mostrar cabaz
+3 - Definir estratégia de divisão em encomendas
+4 - Definir modalidade de transporte
+5 - Adicionar serviço adicional
+0 - Sair
+Escolha uma opção: Introduza o número do produto a alterar: Introduza a quantidade a alterar: O cabaz tem agora 3 x produto 1.
+Menu de Cabaz
+1 - Alterar produto no cabaz
+2 - Mostrar cabaz
+3 - Definir estratégia de divisão em encomendas
+4 - Definir modalidade de transporte
+5 - Adicionar serviço adicional
+0 - Sair
+Escolha uma opção: Introduza a estratégia de divisão em encomendas: Menu de Cabaz
+1 - Alterar produto no cabaz
+2 - Mostrar cabaz
+3 - Definir estratégia de divisão em encomendas
+4 - Definir modalidade de transporte
+5 - Adicionar serviço adicional
+0 - Sair
+Escolha uma opção: Introduza a modalidade de transporte: Menu de Cabaz
+1 - Alterar produto no cabaz
+2 - Mostrar cabaz
+3 - Definir estratégia de divisão em encomendas
+4 - Definir modalidade de transporte
+5 - Adicionar serviço adicional
+6 - Finalizar compra
+0 - Sair
+Escolha uma opção: Introduza o serviço adicional a acrescentar: Menu de Cabaz
+1 - Alterar produto no cabaz
+2 - Mostrar cabaz
+3 - Definir estratégia de divisão em encomendas
+4 - Definir modalidade de transporte
+5 - Adicionar serviço adicional
+6 - Finalizar compra
+0 - Sair
+Escolha uma opção: Menu de Gestão de Compras
+1 - Efectuar compra
+2 - Mostrar compra
+3 - Mostrar todas as compras
+0 - Sair
+Escolha uma opção: Menu Principal
+1 - Abrir ficheiro
+2 - Guardar ficheiro
+3 - Ver data
+4 - Avançar data
+5 - Menu de gestão de empresas
+6 - Menu de gestão de produtos
+7 - Menu de gestão de clientes
+8 - Menu de gestão de compras
+0 - Sair
+Escolha uma opção: Ficheiro sem nome. Guardar ficheiro como: Menu Principal
+1 - Abrir ficheiro
+2 - Guardar ficheiro
+3 - Ver data
+4 - Avançar data
+5 - Menu de gestão de empresas
+6 - Menu de gestão de produtos
+7 - Menu de gestão de clientes
+8 - Menu de gestão de compras
+0 - Sair
+Escolha uma opção: Introduza número de dias a avançar: Menu Principal
+1 - Abrir ficheiro
+2 - Guardar ficheiro
+3 - Ver data
+4 - Avançar data
+5 - Menu de gestão de empresas
+6 - Menu de gestão de produtos
+7 - Menu de gestão de clientes
+8 - Menu de gestão de compras
+0 - Sair
+Escolha uma opção: Guardar antes de fechar? Ficheiro a abrir: Menu Principal
+1 - Abrir ficheiro
+2 - Guardar ficheiro
+3 - Ver data
+4 - Avançar data
+5 - Menu de gestão de empresas
+6 - Menu de gestão de produtos
+7 - Menu de gestão de clientes
+8 - Menu de gestão de compras
+0 - Sair
+Escolha uma opção: Data actual: 2
+Menu Principal
+1 - Abrir ficheiro
+2 - Guardar ficheiro
+3 - Ver data
+4 - Avançar data
+5 - Menu de gestão de empresas
+6 - Menu de gestão de produtos
+7 - Menu de gestão de clientes
+8 - Menu de gestão de compras
+0 - Sair
+Escolha uma opção: Menu de Gestão de Compras
+1 - Efectuar compra
+2 - Mostrar compra
+3 - Mostrar todas as compras
+0 - Sair
+Escolha uma opção: Introduza o número da compra: 1 - luke@jedi.org - 1 - 1 - 10.00 - 8.00 - 18.00
+1 - NORMAL - 6 - 8.00
+  1 - Farinha - 1 - 10.00 - 10.00
+Menu de Gestão de Compras
+1 - Efectuar compra
+2 - Mostrar compra
+3 - Mostrar todas as compras
+0 - Sair
+Escolha uma opção: Introduza o endereço de correio do cliente: Introduza o número da empresa: Menu de Cabaz
+1 - Alterar produto no cabaz
+2 - Mostrar cabaz
+3 - Definir estratégia de divisão em encomendas
+4 - Definir modalidade de transporte
+5 - Adicionar serviço adicional
+6 - Finalizar compra
+0 - Sair
+Escolha uma opção: luke@jedi.org - 1 - PRAZO - EXPRESSO+EMBRULHO - 30.00
+  1 - Farinha - 3 - 10.00 - 30.00
+Menu de Cabaz
+1 - Alterar produto no cabaz
+2 - Mostrar cabaz
+3 - Definir estratégia de divisão em encomendas
+4 - Definir modalidade de transporte
+5 - Adicionar serviço adicional
+6 - Finalizar compra
+0 - Sair
+Escolha uma opção: 2 - luke@jedi.org - 1 - 2 - 30.00 - 15.00 - 45.00
+2 - EXPRESSO+EMBRULHO - 6 - 15.00
+  1 - Farinha - 3 - 10.00 - 30.00
+Menu de Gestão de Compras
+1 - Efectuar compra
+2 - Mostrar compra
+3 - Mostrar todas as compras
+0 - Sair
+Escolha uma opção: Menu Principal
+1 - Abrir ficheiro
+2 - Guardar ficheiro
+3 - Ver data
+4 - Avançar data
+5 - Menu de gestão de empresas
+6 - Menu de gestão de produtos
+7 - Menu de gestão de clientes
+8 - Menu de gestão de compras
+0 - Sair
+Escolha uma opção: Menu de Gestão de Empresas
+1 - Registar empresa
+2 - Mostrar empresa
+3 - Mostrar todas as empresas
+4 - Alterar inventário de um produto
+5 - Mostrar produtos de uma empresa
+6 - Mostrar clientes de uma empresa
+0 - Sair
+Escolha uma opção: Introduza o nome da empresa: Nova empresa criada com o número 2.
+Menu de Gestão de Empresas
+1 - Registar empresa
+2 - Mostrar empresa
+3 - Mostrar todas as empresas
+4 - Alterar inventário de um produto
+5 - Mostrar produtos de uma empresa
+6 - Mostrar clientes de uma empresa
+0 - Sair
+Escolha uma opção: Menu Principal
+1 - Abrir ficheiro
+2 - Guardar ficheiro
+3 - Ver data
+4 - Avançar data
+5 - Menu de gestão de empresas
+6 - Menu de gestão de produtos
+7 - Menu de gestão de clientes
+8 - Menu de gestão de compras
+0 - Sair
+Escolha uma opção: Introduza número de dias a avançar: Menu Principal
+1 - Abrir ficheiro
+2 - Guardar ficheiro
+3 - Ver data
+4 - Avançar data
+5 - Menu de gestão de empresas
+6 - Menu de gestão de produtos
+7 - Menu de gestão de clientes
+8 - Menu de gestão de compras
+0 - Sair
+Escolha uma opção: Menu de Gestão de Clientes
+1 - Registar cliente
+2 - Mostrar cliente
+3 - Mostrar todos os clientes
+4 - Mostrar notificações de cliente
+0 - Sair
+Escolha uma opção: Introduza o endereço de correio do cliente: ENTREGA_AMANHA: 1 - NORMAL - 6 - 8.00 - 1
+ENTREGA_AMANHA: 2 - EXPRESSO+EMBRULHO - 6 - 15.00 - 1
+Menu de Gestão de Clientes
+1 - Registar cliente
+2 - Mostrar cliente
+3 - Mostrar todos os clientes
+4 - Mostrar notificações de cliente
+0 - Sair
+Escolha uma opção: Menu Principal
+1 - Abrir ficheiro
+2 - Guardar ficheiro
+3 - Ver data
+4 - Avançar data
+5 - Menu de gestão de empresas
+6 - Menu de gestão de produtos
+7 - Menu de gestão de clientes
+8 - Menu de gestão de compras
+0 - Sair
+Escolha uma opção: 

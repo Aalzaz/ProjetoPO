@@ -10,7 +10,6 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
-import java.util.Comparator;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -74,7 +73,12 @@ class Erp implements Serializable {
 
 	/** All the Transport modalities, indexed by name, in registration order. */
 	private Map<String, TransportModality>	_transportModa;
-	
+
+	/** The available additional services, indexed by name, in registration order. */
+	private Map<String, ServiceDecorator>	_services;
+
+	/** The available order splitting strategies, indexed by name, in registration order. */
+	private Map<String, SplitStrategy>		_splitStrategies;
 
 	//Constructor----------------------------------------------------------------------------------
 
@@ -94,7 +98,13 @@ class Erp implements Serializable {
 		_purchases      = new TreeMap<>();
 		_clients		= new HashMap<>();
 		_transportModa  = new LinkedHashMap<>();
-	} 
+		_services       = new LinkedHashMap<>();
+		registerService(new Wrapping(null));
+		registerService(new GiftCard(null));
+		_splitStrategies = new LinkedHashMap<>();
+		registerSplitStrategy(new SingleOrderSplit());
+		registerSplitStrategy(new DeadlineSplit());
+	}
 	//Getters--------------------------------------------------------------------------------------
 
 	/**
@@ -109,31 +119,14 @@ class Erp implements Serializable {
 	int date(){ return _date;}
 
 	/**
-	 * @return the identifier that will be assigned to the next registered
-	 *         company.
-	 */
-	int nextCompanyId(){ return _nextCompanyId;}
-
-	/**
-	 * @return the identifier that will be assigned to the next purchase.
-	 */
-	int nextPurchaSeld(){ return _nextPurchaSeld;}
-
-	/**
-	 * @return the identifier that will be assigned to the next registered
-	 *         product.
-	 */
-	int nextProductId(){ return _nextProductId;}
-
-	/**
 	 * @return all the products, ordered by their identifiers.
 	 */
-	Collection<Product> getProducts(){ return _products.values(); }
+	Collection<Product> getProducts(){ return new ArrayList<>(_products.values()); }
 
 	/**
 	 * @return all the companies, ordered by their identifiers.
 	 */
-	Collection<Company> getCompanies(){ return  _companies.values(); }
+	Collection<Company> getCompanies(){ return new ArrayList<>(_companies.values()); }
 
 	/**
 	 * Obtains the basket of a client in a company.
@@ -162,16 +155,7 @@ class Erp implements Serializable {
 	 */
 	public Collection<Client> getClients() {
 		List<Client> clientsList = new ArrayList<>(_clients.values());
-		clientsList.sort(new Comparator<Client>() {
-			@Override
-			public int compare(Client c1, Client c2) {
-				int nameComparison = c1.name().compareToIgnoreCase(c2.name());
-				if (nameComparison != 0) {
-					return nameComparison;
-				}
-				return c1.email().compareToIgnoreCase(c2.email());
-			}
-		});
+		Collections.sort(clientsList);
 		return clientsList;
 	}
 
@@ -272,6 +256,59 @@ class Erp implements Serializable {
 		return  _companies.get(id).availableProducts();
 	}
 
+	/**
+	 * @return the names of the available additional services.
+	 */
+	String[] additionalServices() {
+		return _services.keySet().toArray(new String[0]);
+	}
+
+	/**
+	 * Obtains an additional service by its name.
+	 *
+	 * @param name the name of the service.
+	 * @return the service, or null if there is no service with that name.
+	 */
+	ServiceDecorator getService(String name) {
+		return _services.get(name);
+	}
+
+	/**
+	 * Makes an additional service available. It only serves as a model: each
+	 * shipping gets its own copy, created by {@code wrap}.
+	 *
+	 * @param service the service to make available.
+	 */
+	private void registerService(ServiceDecorator service) {
+		_services.put(service.name(), service);
+	}
+
+	/**
+	 * @return the names of the available order splitting strategies.
+	 */
+	String[] splitStrategies() {
+		return _splitStrategies.keySet().toArray(new String[0]);
+	}
+
+	/**
+	 * Obtains an order splitting strategy by its name.
+	 *
+	 * @param name the name of the strategy.
+	 * @return the strategy, or null if there is no strategy with that name.
+	 */
+	SplitStrategy getSplitStrategy(String name) {
+		return _splitStrategies.get(name);
+	}
+
+	/**
+	 * Makes an order splitting strategy available.
+	 *
+	 * @param strategy the strategy to make available.
+	 */
+	private void registerSplitStrategy(SplitStrategy strategy) {
+		_splitStrategies.put(strategy.name(), strategy);
+	}
+
 	//---------------------------------------------------------------------------------------------
 	
 	/**
@@ -335,12 +372,34 @@ class Erp implements Serializable {
 	}
 	
 	/**
-	 * Advances the system date.
+	 * Advances the system date, one day at a time. On each day the orders are
+	 * told about the new date, so that they notify their observers. It has no
+	 * effect if the number of days is not positive.
 	 *
-	 * @param date the number of days to add to the current date.
+	 * @param days the number of days to advance.
 	 */
-	void advanceDate(int date){
-		_date+= date;
+	void advanceDate(int days){
+		for (int i = 0; i < days; i++) {
+			_date++;
+			for (Purchase purchase : _purchases.values())
+				purchase.dateChanged(_date);
+			systemChanged();
+		}
+	}
+
+	/**
+	 * Obtains the pending notifications of a client, which are then removed.
+	 *
+	 * @param email the e-mail address (identifier) of the client.
+	 * @return the notifications, in the order in which they were sent.
+	 * @throws UnknownClientException if there is no client with the given
+	 *                                e-mail address.
+	 */
+	Collection<Notification> takeNotifications(String email) throws UnknownClientException{
+		Collection<Notification> notifications = getClient(email).takeNotifications();
+		if (!notifications.isEmpty())
+			systemChanged();
+		return notifications;
 	}
 
 
@@ -478,5 +537,130 @@ class Erp implements Serializable {
 	void importFile(String filename, Parser parser) throws UnrecognizedEntryException, IOException {
 		parser.parserFile(filename);
 		systemChanged();
+	}
+
+	/**
+	 * @return the names of the available transport modalities.
+	 */
+	String[] modalities() {
+		return _transportModa.keySet().toArray(new String[0]);
+	}
+
+	/**
+	 * @return true if there is at least one transport modality, false
+	 *         otherwise.
+	 */
+	boolean hasModalities() {
+		return !_transportModa.isEmpty();
+	}
+
+	/**
+	 * Chooses how the purchase of a basket is split into orders.
+	 *
+	 * @param basket the basket to change.
+	 * @param name   the name of the splitting strategy.
+	 */
+	void setSplitStrategy(Basket basket, String name) {
+		basket.setSplitStrategy(getSplitStrategy(name));
+		systemChanged();
+	}
+
+	/**
+	 * Chooses the transport modality of a basket.
+	 *
+	 * @param basket the basket to change.
+	 * @param name   the name of the modality.
+	 */
+	void setModality(Basket basket, String name) {
+		basket.setModality(_transportModa.get(name));
+		systemChanged();
+	}
+
+	/**
+	 * Adds an additional service to a basket. The same service can be added
+	 * more than once.
+	 *
+	 * @param basket the basket to change.
+	 * @param name   the name of the service.
+	 */
+	void addService(Basket basket, String name) {
+		basket.addService(getService(name));
+		systemChanged();
+	}
+
+	/**
+	 * Changes the quantity of a product in a basket.
+	 *
+	 * @param basket    the basket to change.
+	 * @param productId the identifier of the product.
+	 * @param amount    the quantity to add (negative to remove).
+	 * @return the resulting quantity, or 0 if the product was removed.
+	 * @throws UnknownProductException         if there is no product with the
+	 *                                         given identifier.
+	 * @throws ProductNotSuppliedException     if the company does not supply
+	 *                                         the product.
+	 * @throws SupplyLimitException            if the company does not have
+	 *                                         enough units.
+	 * @throws UnknownProductInBasketException if the product is not in the
+	 *                                         basket and the amount is not
+	 *                                         positive.
+	 */
+	int changeBasket(Basket basket, int productId, int amount) throws UnknownProductException, ProductNotSuppliedException,
+						SupplyLimitException, UnknownProductInBasketException {
+		int total = basket.update(getProduct(productId), amount);
+		systemChanged();
+		return total;
+	}
+
+	/**
+	 * Turns a basket into a purchase: the stock is decremented, the client is
+	 * debited and the basket is emptied. If it fails, nothing changes.
+	 *
+	 * @param basket the basket to check out.
+	 * @return the new purchase.
+	 * @throws SupplyLimitException             if the company no longer has
+	 *                                          enough units of some product.
+	 * @throws InvalidBasketInPurchaseException if the basket is empty or has
+	 *                                          no transport modality.
+	 */
+	Purchase checkout(Basket basket) throws SupplyLimitException, InvalidBasketInPurchaseException {
+		Purchase purchase = basket.checkout(_date, _nextPurchaSeld);
+		_purchases.put(purchase.id(), purchase);
+		_nextPurchaSeld++;
+		systemChanged();
+		return purchase;
+	}
+
+	/**
+	 * Obtains a purchase by its identifier.
+	 *
+	 * @param id the identifier of the purchase.
+	 * @return the purchase with the given identifier.
+	 * @throws UnknownPurchaseException if there is no purchase with the given
+	 *                                  identifier.
+	 */
+	Purchase getPurchase(int id) throws UnknownPurchaseException {
+		if (!_purchases.containsKey(id))
+			throw new UnknownPurchaseException(id);
+		return _purchases.get(id);
+	}
+
+	/**
+	 * @return all the purchases, ordered by their identifiers.
+	 */
+	Collection<Purchase> getPurchases() {
+		return new ArrayList<>(_purchases.values());
+	}
+
+	/**
+	 * Obtains the clients that have bought from a company.
+	 *
+	 * @param id the identifier of the company.
+	 * @return the clients, ordered by their e-mail addresses.
+	 * @throws UnknownCompanyException if there is no company with the given
+	 *                                 identifier.
+	 */
+	Collection<Client> getCompanyClients(int id) throws UnknownCompanyException {
+		return getCompany(id).clients();
 	}
 }

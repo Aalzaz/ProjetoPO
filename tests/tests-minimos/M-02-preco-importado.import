@@ -1,0 +1,9 @@
+RATE:NORMAL:3:3
+RATE:EXPRESSO:8:1
+COMPANY:Moageira
+CLIENT:Luke Skywalker:luke@jedi.org
+CLIENT:Han Solo:han@falcon.org
+IMPORTED:Cafe:7:ALIMENTAR:3:Colombia:12.5
+IMPORTED:Telemovel:200:ELECTRONICA:3:China:30
+SUPPLY:1:1:10:1.1
+SUPPLY:1:2:2:1.2

@@ -1,25 +1,28 @@
 package erp.core;
 
-import java.io.Serializable;
-
-
-class TransportModality implements Serializable {
+class TransportModality implements Shipping {
 	@java.io.Serial
 	private static final long serialVersionUID = 202608261201L;
+	private final String _name;
+	private final int _cost;
+	private final int _time;
 
-	private String _name;
-	private int _price;
-	private int _time;
+	//Constructor----------------------------------------------------------------------------------
 
-	public TransportModality(String name, int price, int time) {
-		_name  = name;
-		_price = price;
-		_time  = time;
+	TransportModality(String name, int cost, int time) {
+		_name = name;
+		_cost = cost;
+		_time = time;
 	}
 
-	public String name() { return _name; }
+	//Getters--------------------------------------------------------------------------------------
 
-	public int price() { return _price; }
+	@Override
+	public int cost() { return _cost; }
 
+	@Override
 	public int time() { return _time; }
+
+	@Override
+	public String description() { return _name; }
 }

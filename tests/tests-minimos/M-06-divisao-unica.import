@@ -1,0 +1,9 @@
+RATE:NORMAL:3:3
+RATE:EXPRESSO:8:1
+COMPANY:Moageira
+CLIENT:Luke Skywalker:luke@jedi.org
+CLIENT:Han Solo:han@falcon.org
+NATIONAL:Farinha:10:ALIMENTAR:2
+NATIONAL:Camisa:10:VESTUARIO:5
+SUPPLY:1:1:500:1.0
+SUPPLY:1:2:500:1.0

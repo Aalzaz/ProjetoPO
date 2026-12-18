@@ -3,20 +3,16 @@ package erp.app.basket;
 import erp.core.ErpManager;
 import erp.core.Basket;
 import pt.tecnico.uilib.menus.CommandException;
-//FIXME maybe import classes
 
-/**
- * Chooses how the purchase will be split into orders.
- */
 class DoSetSplitStrategy extends BasketCommand {
 
-  DoSetSplitStrategy(ErpManager manager, Basket basket) {
-    super(Label.SET_SPLIT_STRATEGY, manager, basket);
-    //FIXME maybe define fields
-  }
+	DoSetSplitStrategy(ErpManager manager, Basket basket) {
+		super(Label.SET_SPLIT_STRATEGY, manager, basket);
+		addOptionField("strategy", Prompt.splitStrategy(), manager.splitStrategies());
+	}
 
-  @Override
-  protected final void execute() throws CommandException {
-    //FIXME implement command
-  }
+	@Override
+	protected final void execute() throws CommandException {
+		_manager.setSplitStrategy(_receiver, optionField("strategy"));
+	}
 }

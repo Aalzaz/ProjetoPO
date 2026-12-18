@@ -1,0 +1,151 @@
+Menu Principal
+1 - Abrir ficheiro
+2 - Guardar ficheiro
+3 - Ver data
+4 - Avançar data
+5 - Menu de gestão de empresas
+6 - Menu de gestão de produtos
+7 - Menu de gestão de clientes
+8 - Menu de gestão de compras
+0 - Sair
+Escolha uma opção: Menu de Gestão de Compras
+1 - Efectuar compra
+2 - Mostrar compra
+3 - Mostrar todas as compras
+0 - Sair
+Escolha uma opção: Introduza o endereço de correio do cliente: Introduza o número da empresa: Menu de Cabaz
+1 - Alterar produto no cabaz
+2 - Mostrar cabaz
+3 - Definir estratégia de divisão em encomendas
+4 - Definir modalidade de transporte
+5 - Adicionar serviço adicional
+0 - Sair
+Escolha uma opção: Introduza o número do produto a alterar: Introduza a quantidade a alterar: O cabaz tem agora 2 x produto 1.
+Menu de Cabaz
+1 - Alterar produto no cabaz
+2 - Mostrar cabaz
+3 - Definir estratégia de divisão em encomendas
+4 - Definir modalidade de transporte
+5 - Adicionar serviço adicional
+0 - Sair
+Escolha uma opção: Introduza a modalidade de transporte: Menu de Cabaz
+1 - Alterar produto no cabaz
+2 - Mostrar cabaz
+3 - Definir estratégia de divisão em encomendas
+4 - Definir modalidade de transporte
+5 - Adicionar serviço adicional
+6 - Finalizar compra
+0 - Sair
+Escolha uma opção: 1 - luke@jedi.org - 1 - 1 - 20.00 - 8.00 - 28.00
+1 - NORMAL - 6 - 8.00
+  1 - Farinha - 2 - 10.00 - 20.00
+Menu de Gestão de Compras
+1 - Efectuar compra
+2 - Mostrar compra
+3 - Mostrar todas as compras
+0 - Sair
+Escolha uma opção: Menu Principal
+1 - Abrir ficheiro
+2 - Guardar ficheiro
+3 - Ver data
+4 - Avançar data
+5 - Menu de gestão de empresas
+6 - Menu de gestão de produtos
+7 - Menu de gestão de clientes
+8 - Menu de gestão de compras
+0 - Sair
+Escolha uma opção: Menu de Gestão de Empresas
+1 - Registar empresa
+2 - Mostrar empresa
+3 - Mostrar todas as empresas
+4 - Alterar inventário de um produto
+5 - Mostrar produtos de uma empresa
+6 - Mostrar clientes de uma empresa
+0 - Sair
+Escolha uma opção: Introduza o número da empresa: Introduza o número do produto: Introduza a quantidade a actualizar: Introduza o factor multiplicativo do preço recomendado: A empresa 1 passou a disponibilizar o produto 1.
+Menu de Gestão de Empresas
+1 - Registar empresa
+2 - Mostrar empresa
+3 - Mostrar todas as empresas
+4 - Alterar inventário de um produto
+5 - Mostrar produtos de uma empresa
+6 - Mostrar clientes de uma empresa
+0 - Sair
+Escolha uma opção: Introduza o número da empresa: 1 - 1 - 498 - 2.0 - 20.00
+Menu de Gestão de Empresas
+1 - Registar empresa
+2 - Mostrar empresa
+3 - Mostrar todas as empresas
+4 - Alterar inventário de um produto
+5 - Mostrar produtos de uma empresa
+6 - Mostrar clientes de uma empresa
+0 - Sair
+Escolha uma opção: Menu Principal
+1 - Abrir ficheiro
+2 - Guardar ficheiro
+3 - Ver data
+4 - Avançar data
+5 - Menu de gestão de empresas
+6 - Menu de gestão de produtos
+7 - Menu de gestão de clientes
+8 - Menu de gestão de compras
+0 - Sair
+Escolha uma opção: Menu de Gestão de Compras
+1 - Efectuar compra
+2 - Mostrar compra
+3 - Mostrar todas as compras
+0 - Sair
+Escolha uma opção: Introduza o número da compra: 1 - luke@jedi.org - 1 - 1 - 20.00 - 8.00 - 28.00
+1 - NORMAL - 6 - 8.00
+  1 - Farinha - 2 - 10.00 - 20.00
+Menu de Gestão de Compras
+1 - Efectuar compra
+2 - Mostrar compra
+3 - Mostrar todas as compras
+0 - Sair
+Escolha uma opção: 1 - luke@jedi.org - 1 - 1 - 20.00 - 8.00 - 28.00
+Menu de Gestão de Compras
+1 - Efectuar compra
+2 - Mostrar compra
+3 - Mostrar todas as compras
+0 - Sair
+Escolha uma opção: Introduza o endereço de correio do cliente: Introduza o número da empresa: Menu de Cabaz
+1 - Alterar produto no cabaz
+2 - Mostrar cabaz
+3 - Definir estratégia de divisão em encomendas
+4 - Definir modalidade de transporte
+5 - Adicionar serviço adicional
+0 - Sair
+Escolha uma opção: Introduza o número do produto a alterar: Introduza a quantidade a alterar: O cabaz tem agora 1 x produto 1.
+Menu de Cabaz
+1 - Alterar produto no cabaz
+2 - Mostrar cabaz
+3 - Definir estratégia de divisão em encomendas
+4 - Definir modalidade de transporte
+5 - Adicionar serviço adicional
+0 - Sair
+Escolha uma opção: luke@jedi.org - 1 - UNICA - SEM TRANSPORTE - 20.00
+  1 - Farinha - 1 - 20.00 - 20.00
+Menu de Cabaz
+1 - Alterar produto no cabaz
+2 - Mostrar cabaz
+3 - Definir estratégia de divisão em encomendas
+4 - Definir modalidade de transporte
+5 - Adicionar serviço adicional
+0 - Sair
+Escolha uma opção: Menu de Gestão de Compras
+1 - Efectuar compra
+2 - Mostrar compra
+3 - Mostrar todas as compras
+0 - Sair
+Escolha uma opção: Menu Principal
+1 - Abrir ficheiro
+2 - Guardar ficheiro
+3 - Ver data
+4 - Avançar data
+5 - Menu de gestão de empresas
+6 - Menu de gestão de produtos
+7 - Menu de gestão de clientes
+8 - Menu de gestão de compras
+0 - Sair
+Escolha uma opção: 

@@ -133,6 +133,8 @@ public class ErpManager {
 
 	public void advanceDate(int days){ _erp.advanceDate(days); }
 
+	public Collection<Notification> takeNotifications(String email) throws UnknownClientException{ return _erp.takeNotifications(email); }
+
 	public int registerCompany(String name) throws InvalidCompanyException{ return _erp.registerCompany(name); }
 
 	public boolean productNeedsOrigin(String type) throws IllegalArgumentException{ return  _erp.productNeedsOrigin(type); }
@@ -154,4 +156,33 @@ public class ErpManager {
 	public void registeShippingRate(String modalityName, int price, int time){
 		_erp.registerShippingRate(modalityName, price, time);
 	}
+
+	public String[] splitStrategies(){ return _erp.splitStrategies(); }
+
+	public String[] modalities(){ return _erp.modalities(); }
+
+	public boolean hasModalities(){ return _erp.hasModalities(); }
+
+	public String[] additionalServices(){ return _erp.additionalServices(); }
+
+	public void setSplitStrategy(Basket basket, String name){ _erp.setSplitStrategy(basket, name); }
+
+	public void setModality(Basket basket, String name){ _erp.setModality(basket, name); }
+
+	public void addService(Basket basket, String name){ _erp.addService(basket, name); }
+
+	public int changeBasket(Basket basket, int productId, int amount) throws UnknownProductException, ProductNotSuppliedException,
+						SupplyLimitException, UnknownProductInBasketException{
+		return _erp.changeBasket(basket, productId, amount);
+	}
+
+	public Purchase checkout(Basket basket) throws SupplyLimitException, InvalidBasketInPurchaseException{
+		return _erp.checkout(basket);
+	}
+
+	public Purchase getPurchase(int id) throws UnknownPurchaseException{ return _erp.getPurchase(id); }
+
+	public Collection<Purchase> getPurchases(){ return _erp.getPurchases(); }
+
+	public Collection<Client> getCompanyClients(int id) throws UnknownCompanyException{ return _erp.getCompanyClients(id); }
 }

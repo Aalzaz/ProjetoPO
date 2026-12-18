@@ -55,7 +55,7 @@ class DoRegisterProduct extends Command<ErpManager> {
 				);
 			}
 		} catch (InvalidProductException | IllegalArgumentException e) {
-			throw new ProductRegistrationFailedException(stringField("name"));
+			throw new ProductRegistrationFailedException(form.stringField("name"));
 		}
 		
 		_display.popup(Message.registrationSuccessful(id));
